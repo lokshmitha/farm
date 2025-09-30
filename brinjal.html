@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brinjal - AGRIGO</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body{font-family:Arial,sans-serif;background:#f9f9f9;margin:0;}
+    header{background:#2e7d32;color:white;padding:15px 40px;display:flex;justify-content:space-between;align-items:center;}
+    header .logo{font-size:24px;font-weight:bold;}
+    header nav a{color:white;margin-left:20px;text-decoration:none;font-weight:500;}
+    .product-detail{display:flex;align-items:flex-start;justify-content:center;padding:50px;background:white;max-width:1000px;margin:30px auto;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,0.1);}
+    .product-detail img{width:300px;border-radius:10px;margin-right:40px;}
+    .details h2{font-size:28px;margin-bottom:15px;color:#333;}
+    .price{font-size:22px;color:#d32f2f;font-weight:bold;margin-bottom:15px;}
+    .input-group{margin:15px 0;}
+    label{font-weight:bold;}
+    input[type="number"],select{padding:8px;margin-left:10px;font-size:16px;}
+    .btn{margin-top:20px;padding:12px 20px;background:#2e7d32;color:white;border:none;font-size:16px;font-weight:bold;border-radius:6px;cursor:pointer;}
+    .btn:hover{background:#1b5e20;}
+    .description{margin-top:20px;color:#555;line-height:1.5;}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">AGRIGO</div>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="grains.html">Grains</a>
+      <a href="vegetables.html">Vegetables</a>
+      <a href="dairy.html">Dairy Products</a>
+      <a href="cart.html">Cart</a>
+    </nav>
+  </header>
+
+  <section class="product-detail">
+    <img src="image/veg1.jpg" alt="Brinjal">
+    <div class="details">
+      <h2>Fresh Brinjal</h2>
+      <p class="price">₹50 / kg</p>
+
+      <div class="input-group">
+        <label for="unit">Select Weight:</label>
+        <select id="unit">
+          <option value="250g">250 g - ₹15</option>
+          <option value="500g">500 g - ₹25</option>
+          <option value="1kg">1 kg - ₹50</option>
+          <option value="2kg">2 kg - ₹95</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label for="quantity">Quantity:</label>
+        <input type="number" id="quantity" value="1" min="1">
+      </div>
+
+      <button class="btn" id="addToCartBtn">Add to Cart</button>
+
+      <p class="description">
+        Fresh farm-grown brinjals with rich taste and nutrition. Perfect for curries, fries, and sambar.
+      </p>
+    </div>
+  </section>
+
+  <script>
+    document.getElementById("addToCartBtn").addEventListener("click", function() {
+      const unit = document.getElementById("unit").value;
+      const quantity = parseInt(document.getElementById("quantity").value);
+      let priceMap = {"250g":15,"500g":25,"1kg":50,"2kg":95};
+      const price = priceMap[unit];
+      const cartItem = {name:"Brinjal",unit:unit,price:price,quantity:quantity,total:price*quantity};
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.push(cartItem);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert(`${quantity} x ${unit} Brinjal added to cart!`);
+    });
+  </script>
+</body>
+</html>
+

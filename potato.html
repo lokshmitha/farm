@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Potato - AGRIGO</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="logo">AGRIGO</div>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="grains.html">Grains</a>
+      <a href="vegetables.html">Vegetables</a>
+      <a href="dairy.html">Dairy Products</a>
+      <a href="cart.html">Cart</a>
+    </nav>
+  </header>
+
+  <section class="product-detail">
+    <img src="image/veg2.avif" alt="Potato">
+    <div class="details">
+      <h2>Fresh Potato</h2>
+      <p class="price">₹30 / kg</p>
+
+      <label for="unit">Select Weight:</label>
+      <select id="unit">
+        <option value="500g">500 g - ₹15</option>
+        <option value="1kg">1 kg - ₹30</option>
+        <option value="2kg">2 kg - ₹55</option>
+        <option value="5kg">5 kg - ₹130</option>
+      </select>
+
+      <br><br>
+      <label for="quantity">Quantity:</label>
+      <input type="number" id="quantity" value="1" min="1">
+
+      <br>
+      <button class="btn" id="addToCartBtn">Add to Cart</button>
+
+      <p class="description">
+        Freshly harvested potatoes, rich in starch and taste. Ideal for fries, curries, and snacks.
+      </p>
+    </div>
+  </section>
+
+  <script>
+    document.getElementById("addToCartBtn").addEventListener("click", function() {
+      const unit = document.getElementById("unit").value;
+      const quantity = parseInt(document.getElementById("quantity").value);
+      let priceMap = {"500g":15,"1kg":30,"2kg":55,"5kg":130};
+      const price = priceMap[unit];
+      const cartItem = {name:"Potato",unit:unit,price:price,quantity:quantity,total:price*quantity};
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.push(cartItem);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert(`${quantity} x ${unit} Potato added to cart!`);
+    });
+  </script>
+</body>
+</html>

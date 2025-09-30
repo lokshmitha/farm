@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ghee - Dairy Product</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f5f5f5;
+    }
+
+    header {
+      background: #4CAF50;
+      color: white;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header nav a {
+      color: white;
+      margin: 0 10px;
+      text-decoration: none;
+    }
+
+    .product-container {
+      display: flex;
+      max-width: 900px;
+      margin: 50px auto;
+      background: white;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .product-left {
+      flex: 1;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #f0f0f0;
+    }
+
+    .product-left img {
+      max-width: 100%;
+      border-radius: 10px;
+    }
+
+    .product-right {
+      flex: 1;
+      padding: 20px;
+    }
+
+    .product-right h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .product-right p {
+      margin: 10px 0;
+      font-size: 18px;
+    }
+
+    .product-right input {
+      padding: 8px;
+      margin: 5px 0 15px 0;
+      width: 100%;
+      font-size: 16px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    .btn:hover {
+      background: #45a049;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">AGRIGO</div>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="grains.html">Grains</a>
+      <a href="vegetables.html">Vegetables</a>
+      <a href="dairy.html">Dairy Products</a>
+      <a href="cart.html">Cart</a>
+    </nav>
+  </header>
+
+  <div class="product-container">
+    <!-- Left: Image -->
+    <div class="product-left">
+      <img src="image/ghee.png" alt="Ghee">
+    </div>
+
+    <!-- Right: Details -->
+    <div class="product-right">
+      <h2>Pure Ghee</h2>
+      <p>Price: ₹400 / litre</p>
+      
+      <label for="quantity">Quantity (Litres):</label>
+      <input type="number" id="quantity" value="1" min="1">
+      
+      <button class="btn" onclick="addToCart()">Add to Cart</button>
+    </div>
+  </div>
+
+  <script>
+    // Initialize cart
+    if (!localStorage.getItem('cart')) {
+      localStorage.setItem('cart', JSON.stringify([]));
+    }
+
+    function addToCart() {
+      const quantity = document.getElementById('quantity').value;
+      const productName = "Pure Ghee";
+      const pricePerLitre = 400;
+      const totalPrice = quantity * pricePerLitre;
+
+      let cart = JSON.parse(localStorage.getItem('cart'));
+      cart.push({name: productName, quantity: quantity, price: totalPrice});
+      localStorage.setItem('cart', JSON.stringify(cart));
+
+      alert(productName + " (" + quantity + " L) added to cart. Total: ₹" + totalPrice);
+    }
+  </script>
+</body>
+</html>
